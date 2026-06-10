@@ -1,12 +1,19 @@
 // src/App.tsx
 import { PiAndroidLogo } from 'react-icons/pi';
+import { useState } from 'react';
 
 import Books from '../Book/Book';
 import CartsCars from '../CartsCars/CartsCars';
 import Product from '../Product/Product';
 import data from '../../assets/cartsCars.json';
+import ClickCounter from '../Booton/Booton';
 
 export default function App() {
+  const [clicks, setClicks] = useState<number>(0);
+
+  const handleClick = () => {
+    setClicks(clicks + 1);
+  };
   return (
     <>
       <h2>
@@ -14,6 +21,8 @@ export default function App() {
         Samcing 1
       </h2>
       <h3>Samcing 2</h3>
+      <ClickCounter value={clicks} onUpdate={handleClick} />
+      <ClickCounter value={clicks} onUpdate={handleClick} />
       {data.map(item => (
         <CartsCars
           key={item.id}
@@ -23,10 +32,8 @@ export default function App() {
           image={item.image}
         />
       ))}
-
       {Books()}
       <h1>Products</h1>
-
       <Product
         name="Tacos With Lime"
         imgUrl="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?w=640"
